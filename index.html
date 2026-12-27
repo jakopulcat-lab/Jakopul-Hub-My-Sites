@@ -3,354 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Игровой Портал Jakopul — Сайты от Jakopul</title>
+<title>Игровой портал Jakopul</title>
 <style>
   :root {
-    --bg: #070b14;
-    --card: #0f172a;
-    --card-hover: #16223d;
-    --border: rgba(56, 189, 248, 0.25);
-    --accent: #38bdf8;
-    --accent2: #a855f7;
-    --gold: #fbbf24;
-    --text: #f1f5f9;
+    --bg: #070913;
+    --card: #0f1426;
+    --card-hover: #161d36;
+    --border: rgba(99, 102, 241, 0.25);
+    --neon: #38bdf8;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --gold: #facc15;
+    --green: #22c55e;
+    --text: #f8fafc;
     --muted: #94a3b8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
   body {
-    background: radial-gradient(circle at top, #111c38 0%, var(--bg) 65%);
+    background: radial-gradient(circle at top center, #131b3a 0%, var(--bg) 65%);
     color: var(--text);
     min-height: 100vh;
-    padding: 24px 16px 60px;
+    padding: 32px 18px 60px;
   }
-  .container { max-width: 1160px; margin: 0 auto; }
-  header {
-    text-align: center;
-    padding: 32px 20px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12));
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 32px; }
   .badge {
     display: inline-block;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--neon);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.5px;
     margin-bottom: 12px;
   }
   h1 {
-    font-size: clamp(28px, 4.5vw, 44px);
-    font-weight: 900;
-    background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 8px;
   }
-  .subtitle { color: var(--muted); font-size: 16px; font-weight: 600; }
-
+  .subtitle { color: var(--muted); font-size: 16px; }
   .controls {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
+    background: rgba(15, 20, 38, 0.75);
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--neon); }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.25));
+    color: #fff;
+    border-color: var(--neon);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
   }
   .search-box {
-    flex: 1 1 260px;
+    flex: 1 1 240px;
+    max-width: 320px;
     position: relative;
   }
   .search-box input {
     width: 100%;
-    padding: 12px 16px 12px 42px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 15px;
-    outline: none;
-    transition: 0.2s;
-  }
-  .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
-  .search-box span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 16px; }
-
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filter-btn {
-    padding: 10px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .filter-btn:hover { color: var(--text); border-color: var(--accent); }
-  .filter-btn.active {
-    background: linear-gradient(135deg, #0284c7, #7e22ce);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: #090d1c;
     color: #fff;
-    border-color: transparent;
+    font-size: 14px;
+    outline: none;
   }
-
+  .search-box input:focus { border-color: var(--neon); }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 20px;
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 18px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.22s, background 0.22s, border-color 0.22s, box-shadow 0.22s;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     position: relative;
     overflow: hidden;
   }
   .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     background: var(--card-hover);
-    border-color: var(--accent);
-    box-shadow: 0 14px 30px rgba(2, 132, 199, 0.22);
+    border-color: rgba(56, 189, 248, 0.6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.15);
   }
-  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .icon-box {
-    width: 52px; height: 52px;
-    border-radius: 15px;
-    display: flex; align-items: center; justify-content: center;
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 28px;
     background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(56, 189, 248, 0.25);
   }
-  .num-tag {
-    font-size: 12px; font-weight: 800; color: var(--muted);
-    background: rgba(255,255,255,0.05);
-    padding: 4px 10px; border-radius: 8px;
+  .tags { display: flex; gap: 6px; align-items: center; }
+  .num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    padding: 4px 9px;
+    border-radius: 8px;
   }
-  .new-tag {
-    font-size: 11px; font-weight: 800; color: #090d16;
-    background: linear-gradient(90deg, #fbbf24, #38bdf8);
-    padding: 4px 10px; border-radius: 8px;
-    margin-left: 6px;
-  }
-  .card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; color: #fff; }
-  .card p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
-  .play-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    padding: 12px 16px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
-    color: #fff;
-    text-decoration: none;
+  .new-badge {
+    font-size: 11px;
     font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 0.3px;
+    color: #052e16;
+    background: var(--green);
+    padding: 4px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.4px;
+  }
+  .card h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.45; margin-bottom: 18px; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
     transition: opacity 0.2s, transform 0.15s;
   }
-  .play-btn:hover { opacity: 0.92; transform: scale(1.01); }
-
-  .soon-banner {
-    margin-top: 32px;
+  .btn:hover { opacity: 0.92; transform: scale(1.01); }
+  .coming-soon {
+    margin-top: 38px;
     text-align: center;
-    padding: 20px;
+    padding: 22px;
     border-radius: 18px;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(168, 85, 247, 0.12), rgba(56, 189, 248, 0.08));
-    border: 1px dashed rgba(56, 189, 248, 0.45);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(168, 85, 247, 0.1));
+    border: 1px dashed rgba(168, 85, 247, 0.45);
+    color: #e2e8f0;
     font-size: 18px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
   }
-  .empty { text-align: center; padding: 40px; color: var(--muted); display: none; font-size: 16px; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <div class="badge">🎮 КОЛЛЕКЦИЯ ПРОЕКТОВ • 12 ИГР И САЙТОВ</div>
-    <h1>Игровой Портал Jakopul</h1>
-    <div class="subtitle">Сайты от Jakopul</div>
+    <div class="badge">🌐 КОЛЛЕКЦИЯ ПРОЕКТОВ • 13 САЙТОВ</div>
+    <h1>Игровой портал Jakopul</h1>
+    <p class="subtitle">Сайты от Jakopul</p>
   </header>
 
   <div class="controls">
-    <div class="search-box">
-      <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="Найти игру или сайт...">
+    <div class="tabs">
+      <button class="tab active" data-cat="all">Все (13)</button>
+      <button class="tab" data-cat="action">Экшен и Аркады</button>
+      <button class="tab" data-cat="sim">Кликеры и Симуляторы</button>
+      <button class="tab" data-cat="adv">Приключения и Порталы</button>
     </div>
-    <div class="filters">
-      <button class="filter-btn active" data-cat="all">Все (12)</button>
-      <button class="filter-btn" data-cat="action">Экшен и Аркады</button>
-      <button class="filter-btn" data-cat="sim">Кликеры и Симуляторы</button>
-      <button class="filter-btn" data-cat="strategy">Стратегии и Приключения</button>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="🔍 Поиск игры по названию...">
     </div>
   </div>
 
-  <div class="grid" id="gamesGrid"></div>
-  <div class="empty" id="emptyMsg">Ничего не найдено по вашему запросу 😕</div>
+  <div class="grid" id="grid"></div>
 
-  <div class="soon-banner">✨ Скоро будут другие сайты...</div>
+  <div class="coming-soon">✨ Скоро будут другие сайты...</div>
 </div>
 
 <script>
 const sites = [
-  {
-    id: 1,
-    title: "Неон двигатель",
-    desc: "Динамичный неоновый слэшер с мечами, локациями, способностями Хакера и Админа.",
-    icon: "⚔️",
-    cat: "action",
-    url: "https://jakopulcat-lab.github.io/NEON-DODGE-DASH-2.0-/"
-  },
-  {
-    id: 2,
-    title: "ЛОСЯндекс",
-    desc: "Поисковый портал Ромашковой долины с Лосяшем, картой домиков Смешариков и мини-играми.",
-    icon: "🦌",
-    cat: "strategy",
-    url: "https://jakopulcat-lab.github.io/-/"
-  },
-  {
-    id: 3,
-    title: "Неон прыгун",
-    desc: "Бесконечный кибер-раннер с двойными прыжками, валютами, кланами и способностями.",
-    icon: "🤖",
-    cat: "action",
-    url: "https://jakopulcat-lab.github.io/Neon-Jumper/"
-  },
-  {
-    id: 4,
-    title: "Hollow Knight: Pale Mask",
-    desc: "Приключение Квиррела в Туманном Карсте с тотемами грёз, лавкой Слая и боссами.",
-    icon: "🎭",
-    cat: "strategy",
-    url: "https://jakopulcat-lab.github.io/Hollow-Knight-Pale-Mask/"
-  },
-  {
-    id: 5,
-    title: "Неон кликер",
-    desc: "Империя энергии с 5 мирами до Тронного зала, секретными усилителями и режимом Админа.",
-    icon: "⚡",
-    cat: "sim",
-    url: "https://jakopulcat-lab.github.io/Neon-Clicker-Energy-Empire/"
-  },
-  {
-    id: 6,
-    title: "Защита цитадели",
-    desc: "Оборона башнями с 6 локациями, заполняемым Индексом и боссами до Бога Цитаделей.",
-    icon: "🏰",
-    cat: "strategy",
-    url: "https://jakopulcat-lab.github.io/-Citadel-Chronicles-Age-of-Gods/"
-  },
-  {
-    id: 7,
-    title: "Шахта бездны",
-    desc: "Подземный симулятор добычи руды с реликвиями Стражей, престижем и Миром драгоценностей.",
-    icon: "⛏️",
-    cat: "sim",
-    url: "https://jakopulcat-lab.github.io/Abyss-Miner-Gem-World/"
-  },
-  {
-    id: 8,
-    title: "Симулятор фермы",
-    desc: "Зелёная Долина с сезонами погоды, пекарней, Деревом миллионеров и новыми землями.",
-    icon: "🌾",
-    cat: "sim",
-    url: "https://jakopulcat-lab.github.io/Green-Valley-Farm/"
-  },
-  {
-    id: 9,
-    title: "Гонки (Турбо Дрифт)",
-    desc: "Неоновые заезды с полицейской погоней, нитро-тараном, секретными боссами и каталогом.",
-    icon: "🏎️",
-    cat: "action",
-    url: "https://jakopulcat-lab.github.io/Turbo-Drift/"
-  },
-  {
-    id: 10,
-    title: "Новый год",
-    desc: "Праздничная аркада на санях Санты со снежками, подарками и зимними боссами.",
-    icon: "🎄",
-    cat: "action",
-    url: "https://jakopulcat-lab.github.io/Christmas-Rush/"
-  },
-  {
-    id: 11,
-    title: "Зомби бункер",
-    desc: "Шутер-оборона ворот бункера с 6 пушками, мутантами, турелями и бестиарием.",
-    icon: "🧟",
-    cat: "action",
-    url: "https://jakopulcat-lab.github.io/Zombie-Bunker/"
-  },
-  {
-    id: 12,
-    title: "Стражи Этерии: Защита Башни",
-    desc: "Сюжетная кампания Tower Defense с 5 картами, героями, башнями и способностями за кристаллы.",
-    icon: "🛡️",
-    cat: "strategy",
-    isNew: true,
-    url: "https://jakopulcat-lab.github.io/Etheria-Guardians/"
-  }
+  { id: 1, title: "Неон двигатель (Dodge & Dash)", icon: "⚔️", cat: "action", desc: "Неоновый экшен с мечом, способностями Хакера и Админа, скинами и локациями.", url: "https://jakopulcat-lab.github.io/NEON-DODGE-DASH-2.0-/" },
+  { id: 2, title: "ЛОСЯндекс", icon: "🦌", cat: "adv", desc: "Поисковый портал Ромашковой долины с картой, погодой, играми и чатом с Лосяшем.", url: "https://jakopulcat-lab.github.io/-/" },
+  { id: 3, title: "Неон прыгун (Neon Jumper)", icon: "🤖", cat: "action", desc: "Динамичный раннер-платформер с двойным прыжком, кланами, обменом валют и способностями.", url: "https://jakopulcat-lab.github.io/Neon-Jumper/" },
+  { id: 4, title: "Hollow Knight: Pale Mask", icon: "🎭", cat: "adv", desc: "Приключение Квиррела в Халлоунесте с тотемами грёз, лавкой Слая и сражениями с боссами.", url: "https://jakopulcat-lab.github.io/Hollow-Knight-Pale-Mask/" },
+  { id: 5, title: "Неоновый Кликер: Империя Энергии", icon: "⚡", cat: "sim", desc: "Кликер с 5 мирами до Тронного зала, 8 усилителями и секретными способностями.", url: "https://jakopulcat-lab.github.io/Neon-Clicker-Energy-Empire/" },
+  { id: 6, title: "Защита цитадели (Age of Gods)", icon: "🏰", cat: "action", desc: "Стратегия Tower Defense с 9 башнями, заполняемым Индексом, Драконами и Богом Цитаделей.", url: "https://jakopulcat-lab.github.io/-Citadel-Chronicles-Age-of-Gods/" },
+  { id: 7, title: "Шахта бездны (Gem World)", icon: "⛏️", cat: "sim", desc: "Симулятор шахтёра с подземными стражами, реликвиями, престижем и Миром драгоценностей.", url: "https://jakopulcat-lab.github.io/Abyss-Miner-Gem-World/" },
+  { id: 8, title: "Симулятор фермы (Green Valley)", icon: "🚜", cat: "sim", desc: "Ферма с сезонами погоды, пекарней, Деревом миллионеров и защитой земель от вредителей.", url: "https://jakopulcat-lab.github.io/Green-Valley-Farm/" },
+  { id: 9, title: "Гонки (Turbo Drift)", icon: "🏎️", cat: "action", desc: "Неоновые гонки с полицейской погоней, нитро-тараном, гаражом и секретными боссами трасс.", url: "https://jakopulcat-lab.github.io/Turbo-Drift/" },
+  { id: 10, title: "Новый год (Christmas Rush)", icon: "🎄", cat: "action", desc: "Праздничная аркада на санях Санты со снежками, подарками и битвами против зимних боссов.", url: "https://jakopulcat-lab.github.io/Christmas-Rush/" },
+  { id: 11, title: "Зомби бункер (Last Stand)", icon: "🧟", cat: "action", desc: "Оборона бункера от волн мутантов и боссов с 6 видами оружия, турелями и бестиарием.", url: "https://jakopulcat-lab.github.io/Zombie-Bunker/" },
+  { id: 12, title: "Стражи Этерии: Защита Башни", icon: "🛡️", cat: "action", desc: "Фэнтези Tower Defense с кампанией из 5 карт, героями, прокачкой башен и заклинаниями.", url: "https://jakopulcat-lab.github.io/Etheria-Guardians/" },
+  { id: 13, title: "Веб Майнкрафт (MiniCraft 3D)", icon: "🧱", cat: "adv", desc: "3D-песочница из блоков с текстурами, режимами Выживания и Креатива, полётом и инвентарём.", url: "https://jakopulcat-lab.github.io/Web-Minecraft/", isNew: true }
 ];
 
-const grid = document.getElementById("gamesGrid");
-const searchInput = document.getElementById("searchInput");
-const emptyMsg = document.getElementById("emptyMsg");
-let currentCat = "all";
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('search');
+let currentCat = 'all';
 
 function render() {
   const q = searchInput.value.trim().toLowerCase();
   const filtered = sites.filter(s => {
-    const matchCat = currentCat === "all" || s.cat === currentCat;
+    const matchCat = currentCat === 'all' || s.cat === currentCat;
     const matchText = s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
     return matchCat && matchText;
   });
 
-  grid.innerHTML = "";
-  emptyMsg.style.display = filtered.length ? "none" : "block";
-
-  filtered.forEach(s => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
+  grid.innerHTML = filtered.map(s => `
+    <div class="card">
       <div>
         <div class="card-top">
-          <div class="icon-box">${s.icon}</div>
-          <div>
-            <span class="num-tag">#${s.id}</span>
-            ${s.isNew ? '<span class="new-tag">NEW</span>' : ''}
+          <div class="icon">${s.icon}</div>
+          <div class="tags">
+            ${s.isNew ? '<span class="new-badge">NEW</span>' : ''}
+            <span class="num">#${s.id}</span>
           </div>
         </div>
-        <h2>${s.title}</h2>
+        <h3>${s.title}</h3>
         <p>${s.desc}</p>
       </div>
-      <a class="play-btn" href="${s.url}" target="_blank" rel="noopener">▶ Открыть сайт</a>
-    `;
-    grid.appendChild(card);
-  });
+      <a class="btn" href="${s.url}" target="_blank" rel="noopener">▶ Открыть сайт</a>
+    </div>
+  `).join('');
 }
 
-searchInput.addEventListener("input", render);
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
     currentCat = btn.dataset.cat;
     render();
   });
 });
 
+searchInput.addEventListener('input', render);
 render();
 </script>
 </body>
