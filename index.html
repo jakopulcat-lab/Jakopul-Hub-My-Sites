@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jakopul Game Hub — Сайты от Jakopul</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #131b33 0%, #070a14 100%);
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff9f43, #ff4757);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.35);
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #00f0ff, #a29bfe, #ffd32a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    color: #b2bec3;
+    font-size: 18px;
+    font-weight: 600;
+    max-width: 650px;
+    margin: 0 auto 24px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .search-box {
+    background: #11182d;
+    border: 1px solid #2c3a5e;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 14px;
+    width: 260px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus {
+    border-color: #00f0ff;
+  }
+  .filter-btn {
+    background: #11182d;
+    border: 1px solid #2c3a5e;
+    color: #dfe6e9;
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: #00f0ff;
+    color: #070a14;
+    border-color: #00f0ff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: rgba(17, 24, 45, 0.9);
+    border: 1px solid #263354;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent, #00f0ff);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .num-tag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--accent, #00f0ff);
+  }
+  .genre {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent, #00f0ff);
+    margin-bottom: 4px;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: #a4b0be;
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+  .play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--accent, #00f0ff);
+    color: #070a14;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    transition: filter 0.2s, transform 0.15s;
+  }
+  .play-btn:hover {
+    filter: brightness(1.12);
+  }
+  .play-btn:active {
+    transform: scale(0.98);
+  }
+  .coming-soon {
+    margin-top: 38px;
+    text-align: center;
+    padding: 22px;
+    border-radius: 18px;
+    border: 2px dashed #2c3a5e;
+    background: rgba(17, 24, 45, 0.55);
+    font-size: 20px;
+    font-weight: 800;
+    color: #00f0ff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+  }
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    color: #636e72;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">🎮 Официальная коллекция • 10 проектов</div>
+    <h1>ИГРОВОЙ ПОРТАЛ JAKOPUL</h1>
+    <p class="subtitle">Сайты от Jakopul</p>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 Поиск игры по названию...">
+      <button class="filter-btn active" data-cat="all">Все (10)</button>
+      <button class="filter-btn" data-cat="action">Экшен и Аркады</button>
+      <button class="filter-btn" data-cat="sim">Кликеры и Симуляторы</button>
+      <button class="filter-btn" data-cat="adv">Приключения и Порталы</button>
+    </div>
+  </header>
+
+  <main class="grid" id="gamesGrid"></main>
+
+  <div class="coming-soon">✨ Скоро будут другие сайты...</div>
+
+  <footer>
+    Сделано для коллекций игр на GitHub Pages • Нажмите на любую карточку, чтобы открыть сайт
+  </footer>
+</div>
+
+<script>
+const SITES = [
+  {
+    num: 1,
+    title: "Неон двигатель (Neon Dodge & Dash)",
+    genre: "Кибер-Экшен",
+    cat: "action",
+    icon: "⚔️",
+    accent: "#00f0ff",
+    desc: "Неоновый экшен с мечами, способностями Хакера и Админа, щитами и локациями до Дома Админов (x7).",
+    url: "https://jakopulcat-lab.github.io/NEON-DODGE-DASH-2.0-/"
+  },
+  {
+    num: 2,
+    title: "ЛОСЯндекс (Ромашкова долина)",
+    genre: "Веб-Портал и Игры",
+    cat: "adv",
+    icon: "🦌",
+    accent: "#ffd32a",
+    desc: "Интерактивный лесной портал с Лосяшем, Лос.Картами, погодой, переводчиком и мини-игрой.",
+    url: "https://jakopulcat-lab.github.io/-/"
+  },
+  {
+    num: 3,
+    title: "Неон прыгун (Neon Jumper)",
+    genre: "Неоновый Раннер",
+    cat: "action",
+    icon: "🤖",
+    accent: "#a29bfe",
+    desc: "Скоростной раннер со скинами, аурами, кланами, 500 уровнями и обменником монет на рубины и алмазы.",
+    url: "https://jakopulcat-lab.github.io/Neon-Jumper/"
+  },
+  {
+    num: 4,
+    title: "Hollow Knight: Pale Mask",
+    genre: "Приключение и Квесты",
+    cat: "adv",
+    icon: "🎭",
+    accent: "#dfe6e9",
+    desc: "Путь Квиррела через Туманный Карст и Луну: сражения гвоздём, Тотемы Грёз с загадками и Лавка Слая.",
+    url: "https://jakopulcat-lab.github.io/Hollow-Knight-Pale-Mask/"
+  },
+  {
+    num: 5,
+    title: "Неон двигатель (Energy Empire)",
+    genre: "Неоновый Кликер",
+    cat: "sim",
+    icon: "⚡",
+    accent: "#ff9f43",
+    desc: "Энергетический кликер с 5 мирами до Тронного зала (x15), скинами реактора и тайными усилителями.",
+    url: "https://jakopulcat-lab.github.io/Neon-Clicker-Energy-Empire/"
+  },
+  {
+    num: 6,
+    title: "Защита цитадели (Age of Gods)",
+    genre: "Tower Defense",
+    cat: "action",
+    icon: "🏰",
+    accent: "#2ed573",
+    desc: "Оборона крепости с 9 башнями, 6 картами, заполняемым Индексом и боссами до Бога Цитаделей (1000 волн).",
+    url: "https://jakopulcat-lab.github.io/-Citadel-Chronicles-Age-of-Gods/"
+  },
+  {
+    num: 7,
+    title: "Шахта бездны (Gem World)",
+    genre: "Симулятор Шахты",
+    cat: "sim",
+    icon: "⛏️",
+    accent: "#70a1ff",
+    desc: "Добыча редких руд, сражения со Стражами глубин, система престижа, Слой пожирателя душ и Мир драгоценностей.",
+    url: "https://jakopulcat-lab.github.io/Abyss-Miner-Gem-World/"
+  },
+  {
+    num: 8,
+    title: "Симулятор фермы (Green Valley)",
+    genre: "Симулятор Фермы",
+    cat: "sim",
+    icon: "🚜",
+    accent: "#7bed9f",
+    desc: "Выращивание культур и Дерева миллионеров, Пекарня, сезоны погоды, животные и битвы с вредителями земель.",
+    url: "https://jakopulcat-lab.github.io/Green-Valley-Farm/"
+  },
+  {
+    num: 9,
+    title: "Гонки (Turbo Drift)",
+    genre: "Аркадные Гонки",
+    cat: "action",
+    icon: "🏎️",
+    accent: "#ff4757",
+    desc: "Неоновые гонки с нитро-тараном, полицейской погоней, гаражом болидов, трассами и тайными боссами.",
+    url: "https://jakopulcat-lab.github.io/Turbo-Drift/"
+  },
+  {
+    num: 10,
+    title: "Новый год (Christmas Rush)",
+    genre: "Праздничная Аркада",
+    cat: "action",
+    icon: "🎄",
+    accent: "#38ef7d",
+    desc: "Ловите новогодние подарки на санях Санты, открывайте Дворец Санты и сбивайте снежками Гринча и Ледяного Дракона.",
+    url: "https://jakopulcat-lab.github.io/Christmas-Rush/"
+  }
+];
+
+const grid = document.getElementById('gamesGrid');
+const searchInput = document.getElementById('searchInput');
+let activeCat = 'all';
+
+function render() {
+  const q = searchInput.value.trim().toLowerCase();
+  grid.innerHTML = '';
+  const filtered = SITES.filter(s => {
+    const matchCat = activeCat === 'all' || s.cat === activeCat;
+    const matchText = s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.genre.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#a4b0be;padding:30px;">Ничего не найдено по вашему запросу.</p>';
+    return;
+  }
+
+  filtered.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.setProperty('--accent', s.accent);
+    card.innerHTML = `
+      <div>
+        <div class="card-top">
+          <div class="icon-box">${s.icon}</div>
+          <span class="num-tag">#${s.num}</span>
+        </div>
+        <div class="genre">${s.genre}</div>
+        <h2>${s.title}</h2>
+        <p>${s.desc}</p>
+      </div>
+      <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="play-btn">▶ ОТКРЫТЬ САЙТ</a>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+
+searchInput.oninput = render;
+render();
+</script>
+</body>
+</html>
